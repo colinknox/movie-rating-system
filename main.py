@@ -11,6 +11,9 @@ class Movie:
         return self.rating_index == other.rating_index
     
     def __gt__(self, other):
+        if self.rating_index == other.rating_index:
+            return self.year > other.year
+        
         return self.rating_index > other.rating_index
 
 
@@ -21,5 +24,6 @@ everything_everywhere_all_at_once = Movie("Everything Everywhere All at Once", "
 
 
 print(f"DEBUG: S.T. higher rating than E.E.A.A.O. = {starship_troopers > everything_everywhere_all_at_once}")
-print(f"DEBUG: S.T. higher rating than K.F.P. = {starship_troopers > kung_fu_panda}")
-print(f"DEBUG: K.F.P. higher rating than S.T. = {kung_fu_panda > starship_troopers}")
+print(f"DEBUG: E.E.A.A.O. higher rating than S.T. = {everything_everywhere_all_at_once > starship_troopers}")
+# print(f"DEBUG: S.T. higher rating than K.F.P. = {starship_troopers > kung_fu_panda}")
+# print(f"DEBUG: K.F.P. higher rating than S.T. = {kung_fu_panda > starship_troopers}")
